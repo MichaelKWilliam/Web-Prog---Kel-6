@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/classes", "dest": "/classes.html" },
+    { "src": "/trainers", "dest": "/trainers.html" },
+    { "src": "/login", "dest": "/login.html" },
+    { "src": "/register", "dest": "/register.html" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}

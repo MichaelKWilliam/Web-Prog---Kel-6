@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login - FitFlex Gym</title>
+<script src="https://cdn.tailwindcss.com"></script><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+body{font-family:'Inter','Segoe UI',Arial,sans-serif}
+.nav-link{position:relative;transition:color 0.2s}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#e53e3e;transition:width 0.25s ease}
+.nav-link:hover::after{width:100%}
+.btn-red{display:inline-block;background:#e53e3e;color:white;padding:12px 30px;font-weight:700;font-size:0.9rem;letter-spacing:0.5px;text-decoration:none;border:none;cursor:pointer;transition:background 0.2s,transform 0.15s,box-shadow 0.2s}
+.btn-red:hover{background:#c53030;transform:translateY(-2px);box-shadow:0 6px 20px rgba(229,62,62,0.35)}
+.btn-red:active{transform:translateY(0)}
+.btn-outline{display:inline-block;border:2px solid white;color:white;padding:10px 26px;font-weight:600;font-size:0.9rem;text-decoration:none;transition:background 0.2s,color 0.2s,transform 0.15s}
+.btn-outline:hover{background:white;color:#111;transform:translateY(-2px)}
+.class-card{background:white;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.07);transition:transform 0.25s ease,box-shadow 0.25s ease}
+.class-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.12)}
+.class-card img{width:100%;height:200px;object-fit:cover;display:block;transition:transform 0.4s ease}
+.class-card:hover img{transform:scale(1.04)}
+.class-card .img-wrap{overflow:hidden}
+.trainer-card{background:white;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.07);transition:transform 0.25s ease,box-shadow 0.25s ease;text-align:center}
+.trainer-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,0.1)}
+.trainer-card img{width:100%;height:260px;object-fit:cover;object-position:top;display:block;transition:transform 0.4s ease}
+.trainer-card:hover img{transform:scale(1.04)}
+.trainer-card .img-wrap{overflow:hidden}
+.form-input{width:100%;border:1px solid #ddd;padding:10px 14px;font-size:0.9rem;color:#222;outline:none;transition:border-color 0.2s,box-shadow 0.2s;font-family:inherit;background:white}
+.form-input:focus{border-color:#e53e3e;box-shadow:0 0 0 3px rgba(229,62,62,0.1)}
+textarea.form-input{resize:vertical}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp 0.5s ease both}
+.fade-in-delay-1{animation:fadeInUp 0.5s 0.1s ease both}
+.fade-in-delay-2{animation:fadeInUp 0.5s 0.2s ease both}
+.fade-in-delay-3{animation:fadeInUp 0.5s 0.3s ease both}
+.hover-row{transition:background 0.15s}
+.hover-row:hover{background:#fafafa}
+.action-del{color:#e53e3e;font-size:0.82rem;font-weight:600;text-decoration:none;transition:color 0.15s}
+.action-del:hover{color:#c53030;text-decoration:underline}
+.hero-section{position:relative;background:#111;min-height:520px;display:flex;align-items:center;overflow:hidden}
+.hero-section .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;transition:opacity 0.5s}
+@media(max-width:768px){.hero-section{min-height:380px}}
+#toast{position:fixed;bottom:24px;right:24px;background:#111;color:white;padding:14px 22px;font-size:0.88rem;font-weight:600;z-index:9999;border-left:4px solid #e53e3e;box-shadow:0 4px 20px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:transform 0.3s ease,opacity 0.3s ease;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+.badge-red{display:inline-block;background:#e53e3e;color:white;font-size:0.72rem;font-weight:700;padding:2px 9px;letter-spacing:0.4px}
+.hamburger-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger-btn span{display:block;width:24px;height:2px;background:white;transition:transform 0.25s ease,opacity 0.2s ease}
+.hamburger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger-btn.open span:nth-child(2){opacity:0}
+.hamburger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{background:#111827;border-top:1px solid #1f2937;max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.mobile-menu.open{max-height:400px}
+.mobile-nav-link{display:block;padding:12px 0;font-size:0.875rem;font-weight:600;border-bottom:1px solid #1f2937;text-decoration:none}</style></head>
+<body class="bg-white text-gray-900 min-h-screen flex flex-col">
+<header class="bg-gray-950 text-white sticky top-0 z-50 shadow-lg">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="text-white font-black text-xl tracking-widest hover:text-red-500 transition-colors">FIT<span class="text-red-500">FLEX</span></a>
+    <nav class="hidden md:flex items-center gap-1">
+      <a href="index.html" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">HOME</a>
+      <a href="classes.html" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">KELAS</a>
+      <a href="trainers.html" class="nav-link px-4 py-2 text-sm font-semibold text-gray-300 hover:text-white">TRAINER</a>
+      <a href="login.html" class="nav-link px-4 py-2 text-sm font-semibold text-red-500">LOGIN</a>
+      <a href="register.html" class="btn-red ml-3 text-sm !px-5 !py-2">DAFTAR</a>
+    </nav>
+    <button id="hamburger" onclick="toggleMenu()" class="md:hidden hamburger-btn"><span></span><span></span><span></span></button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu md:hidden">
+    <div class="px-6 py-4 flex flex-col gap-1">
+      <a href="index.html" class="mobile-nav-link text-gray-300">HOME</a>
+      <a href="classes.html" class="mobile-nav-link text-gray-300">KELAS</a>
+      <a href="trainers.html" class="mobile-nav-link text-gray-300">TRAINER</a>
+      <a href="login.html" class="mobile-nav-link text-red-500">LOGIN</a>
+      <a href="register.html" class="btn-red text-center text-sm mt-2">DAFTAR</a>
+    </div>
+  </div>
+</header><div id="toast"></div>
+<main class="flex-1 flex items-center justify-center bg-gray-100 py-12 px-4">
+  <div class="bg-white w-full max-w-md border-t-4 border-red-500 shadow-lg p-10 fade-in">
+    <p class="text-red-500 font-black text-sm tracking-widest mb-6">FITFLEX GYM</p>
+    <h1 class="text-2xl font-black text-gray-900 mb-1">Masuk</h1>
+    <p class="text-gray-400 text-sm mb-8">Login untuk akses akun kamu</p>
+    <div id="error-msg" class="hidden bg-red-50 border-l-4 border-red-500 text-red-700 text-sm px-4 py-3 mb-6"></div>
+    <div class="space-y-5">
+      <div>
+        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Email</label>
+        <input type="email" id="email" class="form-input" placeholder="email@example.com">
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Password</label>
+        <input type="password" id="password" class="form-input" placeholder="••••••">
+      </div>
+      <button onclick="handleLogin()" class="btn-red w-full text-center py-3">MASUK</button>
+    </div>
+    <div class="flex items-center gap-3 my-6"><hr class="flex-1 border-gray-200"><span class="text-xs text-gray-400">atau</span><hr class="flex-1 border-gray-200"></div>
+    <a href="index.html" class="block w-full text-center border border-gray-300 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200">LIHAT SEBAGAI TAMU</a>
+    <p class="text-xs text-gray-400 text-center mt-2">Hanya bisa melihat informasi gym, tidak bisa booking kelas.</p>
+    <p class="text-center mt-6 text-sm text-gray-500">Belum punya akun? <a href="register.html" class="text-red-500 font-bold hover:text-red-600">Daftar disini</a></p>
+  </div>
+</main>
+<footer class="bg-gray-950 text-gray-500 text-center py-6 text-sm">
+  <p>&copy; 2025 FitFlex Gym. All rights reserved.</p>
+</footer>
+<script>
+function toggleMenu(){document.getElementById("mobile-menu").classList.toggle("open");document.getElementById("hamburger").classList.toggle("open");}
+function handleLogin(){
+  const email=document.getElementById("email").value.trim();
+  const pass=document.getElementById("password").value;
+  const err=document.getElementById("error-msg");
+  err.classList.add("hidden");
+  if(!email||!pass){err.textContent="Email dan password wajib diisi.";err.classList.remove("hidden");return;}
+  err.textContent="Email atau password salah.";err.classList.remove("hidden");
+}
+</script>
+</body></html>
